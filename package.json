@@ -1,0 +1,21 @@
+{
+  "name": "the-trail-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website for The Trail LTD, a Nairobi small-group travel company",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "export": "node scripts/export-applications.js",
+    "audit": "npm audit --omit=dev"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "express": "^4.22.3",
+    "express-rate-limit": "^8.7.1",
+    "helmet": "^8.3.0"
+  }
+}

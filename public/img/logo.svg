@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 96" width="300" height="96" role="img" aria-label="The Trail">
+  <text x="150" y="58" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="52" font-weight="700" fill="#1F4D3A">The Trail</text>
+  <path d="M30 78 C 80 62, 110 90, 160 76 S 240 66, 266 78" stroke="#B04E1E" stroke-width="4" fill="none" stroke-dasharray="1 9" stroke-linecap="round"/>
+  <circle cx="270" cy="78" r="5" fill="#B04E1E"/>
+</svg>

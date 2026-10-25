@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Trail | Travel with people who think like you</title>
+<meta name="description" content="Small-group getaways across Kenya, built around real conversation with vetted, like-minded people.">
+<meta name="robots" content="noai, noimageai">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="The Trail, home">
+      <img src="/img/logo.svg" alt="The Trail" width="150" height="48">
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#trails">Trails</a>
+      <a href="#trust">Trust</a>
+      <a class="btn btn-small" href="#apply">Apply</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Small-group getaways across Kenya</p>
+        <h1>Travel with people who think like you.</h1>
+        <p class="lead">Every Trail is a small, vetted group, a licensed local team and a few evenings of real conversation. You come home with new ideas and people worth knowing.</p>
+        <div class="actions">
+          <a class="btn" href="#apply">Apply for a Trail</a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 420 360" role="presentation">
+          <circle cx="300" cy="90" r="46" fill="#B04E1E"></circle>
+          <path d="M20 300 L 120 150 L 180 230 L 260 110 L 400 300 Z" fill="#1F4D3A"></path>
+          <path d="M260 290 C 230 250, 300 230, 262 190 S 280 140, 262 118" fill="none" stroke="#F3E9D8" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 12"></path>
+          <circle cx="262" cy="112" r="8" fill="#B04E1E"></circle>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="section">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><span class="num">1</span><h3>Apply</h3><p>Tell us a little about yourself and what you hope to get from a trip.</p></li>
+        <li><span class="num">2</span><h3>Meet us</h3><p>A short, friendly call so we can place you in the right group.</p></li>
+        <li><span class="num">3</span><h3>Travel</h3><p>Eight to fourteen guests, a trained Host and an Idea Table each evening.</p></li>
+        <li><span class="num">4</span><h3>Stay connected</h3><p>Join the alumni circle and keep the conversation going.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="trails" class="section alt">
+    <div class="wrap">
+      <h2>Three kinds of Trail</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Builders' Trail</h3>
+          <p>For founders, professionals and makers who want to test ideas and swap solutions with people who get it.</p>
+        </article>
+        <article class="card">
+          <h3>Thinkers' Trail</h3>
+          <p>For writers, creatives and the curious. Slower days, deeper conversations, beautiful places.</p>
+        </article>
+        <article class="card">
+          <h3>Reset Trail</h3>
+          <p>For busy people who need to step away. Rest, movement and honest company in equal measure.</p>
+        </article>
+      </div>
+      <p class="note">The first Trails are opening soon. Apply now and we will invite you when dates are confirmed.</p>
+    </div>
+  </section>
+
+  <section id="trust" class="section">
+    <div class="wrap">
+      <h2>Why you can trust the Trail</h2>
+      <ul class="trust">
+        <li><strong>Vetted guests.</strong> Every guest is screened, so the group you meet is the group you were promised.</li>
+        <li><strong>Licensed partners.</strong> Lodges, vehicles and drivers hold the licences Kenyan law requires.</li>
+        <li><strong>Clear prices.</strong> You see what is included before you pay, and you only ever pay the company's official accounts.</li>
+        <li><strong>Small groups.</strong> Never more than fourteen people, with a Host who looks after the group.</li>
+        <li><strong>A safety plan.</strong> A staffed emergency line and a written incident protocol on every trip.</li>
+        <li><strong>Your data stays yours.</strong> We collect only what we need and never sell it.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="apply" class="section alt">
+    <div class="wrap narrow">
+      <h2>Apply for a Trail</h2>
+      <p>This takes about two minutes. We will reply within a few days to arrange a short call.</p>
+      <form id="applyForm" class="form" novalidate>
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="150" required>
+        </div>
+        <div class="field">
+          <label for="phone">Phone (optional)</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="25">
+        </div>
+        <div class="field">
+          <label for="theme">Which Trail interests you?</label>
+          <select id="theme" name="theme" required>
+            <option value="">Choose one</option>
+            <option value="builders">Builders' Trail</option>
+            <option value="thinkers">Thinkers' Trail</option>
+            <option value="reset">Reset Trail</option>
+            <option value="any">Not sure yet</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="about">What do you hope to get from the trip?</label>
+          <textarea id="about" name="about" rows="5" maxlength="1000" required></textarea>
+          <small id="count">0 / 1000</small>
+        </div>
+        <div class="field hp" aria-hidden="true">
+          <label for="website">Leave this empty</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="field check">
+          <input id="consent" name="consent" type="checkbox" required>
+          <label for="consent">I agree that The Trail LTD may use these details to contact me about trips, as described in the <a href="/privacy.html">privacy policy</a>.</label>
+        </div>
+        <button class="btn" type="submit" id="submitBtn">Send application</button>
+        <p id="formMsg" class="msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <p><strong>The Trail LTD</strong>, Nairobi, Kenya</p>
+    <p>Tourism licence no.: [add once issued]</p>
+    <p><a href="/privacy.html">Privacy policy</a></p>
+  </div>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
