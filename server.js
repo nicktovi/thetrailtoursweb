@@ -164,11 +164,56 @@ const applyLimiter = rateLimit({
   handler: (req, res) => res.status(429).json({ error: 'Too many applications from this connection. Please try again later.' })
 });
 
+// ---- Inquiry form: optional email delivery with local data fallback ----
+app.post('/api/inquiries', applyLimiter, express.json({ limit: '10kb', strict: true }), async (req, res) => {
+  const b = req.body || {};
+  if (!sameOrigin(req)) return res.status(403).json({ error: 'Request not allowed.' });
+  if (typeof b.website === 'string' && b.website.length) return res.json({ ok: true });
+  const name = clean(b.name, 100, false);
+  const email = clean(b.email, 150, false).toLowerCase();
+  const phone = clean(b.phone, 25, false);
+  const interest = clean(b.interest, 100, false);
+  const message = clean(b.message, 2000, true);
+  if (name.length < 2 || !/^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/.test(email) || message.length < 10) {
+    return res.status(400).json({ error: 'Please check your name, email and message.' });
+  }
+
+  const apiKey = process.env.RESEND_API_KEY;
+  const to = process.env.INQUIRY_TO_EMAIL;
+  if (apiKey && to) {
+    try {
+      const sent = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          from: process.env.INQUIRY_FROM_EMAIL || 'The Trail <onboarding@resend.dev>',
+          to: [to],
+          reply_to: email,
+          subject: `New The Trail inquiry: ${interest || 'General'}`,
+          text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone || 'Not provided'}\nInterest: ${interest || 'General'}\n\n${message}`
+        })
+      });
+      if (!sent.ok) throw new Error(`Resend returned ${sent.status}`);
+      return res.json({ ok: true });
+    } catch (error) {
+      return res.status(502).json({ error: 'We could not send your inquiry. Please try again.' });
+    }
+  }
+
+  await fs.promises.mkdir(DATA_DIR, { recursive: true, mode: 0o700 });
+  await fs.promises.appendFile(
+    path.join(DATA_DIR, 'inquiries.ndjson'),
+    JSON.stringify({ id: crypto.randomUUID(), receivedAt: new Date().toISOString(), name, email, phone, interest, message }) + '\n',
+    { mode: 0o600 }
+  );
+  return res.json({ ok: true });
+});
+
 // ---- Static files: only ./public is ever served ----
 app.use(express.static(PUBLIC_DIR, {
   dotfiles: 'ignore',
   index: 'index.html',
-  extensions: false,
+  extensions: ['html'],
   redirect: false,
   setHeaders(res, filePath) {
     if (!/\.html?$/.test(filePath)) res.setHeader('Cache-Control', 'public, max-age=3600');

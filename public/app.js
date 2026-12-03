@@ -1,85 +1,90 @@
 (function () {
   'use strict';
 
-  var toggle = document.getElementById('navToggle');
-  var nav = document.getElementById('nav');
+  const toggle = document.getElementById('navToggle');
+  const nav = document.getElementById('nav');
   if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+      document.body.classList.toggle('menu-open', open);
     });
-    nav.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') {
+    nav.addEventListener('click', event => {
+      if (event.target.closest('a')) {
         nav.classList.remove('open');
         toggle.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('menu-open');
       }
     });
   }
 
-  var form = document.getElementById('applyForm');
-  if (!form) return;
-
-  var about = document.getElementById('about');
-  var count = document.getElementById('count');
-  var msg = document.getElementById('formMsg');
-  var btn = document.getElementById('submitBtn');
-
-  about.addEventListener('input', function () {
-    count.textContent = about.value.length + ' / 1000';
+  document.querySelectorAll('[data-filter]').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('[data-filter]').forEach(item => item.classList.remove('active'));
+      button.classList.add('active');
+      const filter = button.dataset.filter;
+      document.querySelectorAll('[data-category]').forEach(card => {
+        card.classList.toggle('hidden', filter !== 'all' && card.dataset.category !== filter);
+      });
+    });
   });
 
-  function show(text, ok) {
-    msg.textContent = text;
-    msg.className = 'msg ' + (ok ? 'ok' : 'err');
-  }
+  document.querySelectorAll('.accordion-button').forEach(button => {
+    button.addEventListener('click', () => {
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!expanded));
+    });
+  });
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var data = {
-      name: form.name.value.trim(),
-      email: form.email.value.trim(),
-      phone: form.phone.value.trim(),
-      theme: form.theme.value,
-      about: form.about.value.trim(),
-      website: form.website.value,
-      consent: form.consent.checked
-    };
+  const modal = document.getElementById('inquiryModal');
+  document.querySelectorAll('[data-open-inquiry]').forEach(button => {
+    button.addEventListener('click', () => {
+      const interest = document.getElementById('interest');
+      if (interest && button.dataset.trip) interest.value = button.dataset.trip;
+      if (modal && typeof modal.showModal === 'function') modal.showModal();
+      else if (modal) modal.setAttribute('open', '');
+    });
+  });
+  document.querySelectorAll('[data-close-modal]').forEach(button => {
+    button.addEventListener('click', () => modal && modal.close());
+  });
+  if (modal) modal.addEventListener('click', event => {
+    if (event.target === modal) modal.close();
+  });
 
-    if (!data.name || !data.email || !data.theme || !data.about) {
-      show('Please fill in your name, email, the Trail you like and what you hope to get from it.', false);
-      return;
-    }
-    if (!data.consent) {
-      show('Please tick the box so we may contact you.', false);
-      return;
-    }
-
-    btn.disabled = true;
-    show('Sending...', true);
-
-    fetch('/api/apply', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      credentials: 'same-origin',
-      body: JSON.stringify(data)
-    })
-      .then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (body) {
-          return { ok: res.ok, body: body };
+  document.querySelectorAll('[data-inquiry-form]').forEach(form => {
+    const message = form.querySelector('.form-msg');
+    const button = form.querySelector('[type="submit"]');
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      data.website = form.website ? form.website.value : '';
+      if (!data.name || !data.email || !data.message || data.message.length < 10) {
+        message.textContent = 'Please complete all required fields.';
+        message.className = 'form-msg err';
+        return;
+      }
+      button.disabled = true;
+      button.textContent = 'Sending…';
+      message.textContent = '';
+      try {
+        const response = await fetch('/api/inquiries', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
         });
-      })
-      .then(function (r) {
-        if (r.ok) {
-          form.reset();
-          count.textContent = '0 / 1000';
-          show('Thank you. We have your application and will be in touch soon.', true);
-        } else {
-          show(r.body.error || 'Something went wrong. Please try again later.', false);
-        }
-      })
-      .catch(function () {
-        show('We could not send that. Please check your connection and try again.', false);
-      })
-      .then(function () { btn.disabled = false; });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || 'We could not send your inquiry.');
+        form.reset();
+        message.textContent = 'Thank you. Our travel team will be in touch shortly.';
+        message.className = 'form-msg ok';
+      } catch (error) {
+        message.textContent = error.message;
+        message.className = 'form-msg err';
+      } finally {
+        button.disabled = false;
+        button.textContent = form.dataset.submitLabel || 'Send inquiry';
+      }
+    });
   });
 })();

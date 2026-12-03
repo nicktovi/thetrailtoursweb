@@ -1,5 +1,18 @@
 # The Trail LTD: website
 
+## Vercel deployment
+
+1. Push this project to GitHub.
+2. Import the repository in Vercel.
+3. Use the default framework settings; `vercel.json` serves the `public` folder.
+4. Add optional environment variables for inquiry email delivery:
+   - `RESEND_API_KEY`
+   - `INQUIRY_TO_EMAIL`
+   - `INQUIRY_FROM_EMAIL`
+5. Add the custom domain in Vercel and update DNS with the records Vercel provides.
+
+For local development, run `npm start` and open `http://127.0.0.1:3000`. Local inquiries are stored securely in `data/inquiries.ndjson` until email delivery is configured.
+
 A small, fast, security-first website for The Trail LTD (Nairobi, Kenya). One page that explains the idea, shows the three Trail themes, builds trust and takes applications, plus a privacy page.
 
 No Docker. It needs only Node.js.
