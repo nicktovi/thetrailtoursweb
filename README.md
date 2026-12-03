@@ -4,8 +4,8 @@
 
 1. Push this project to GitHub.
 2. Import the repository in Vercel.
-3. Use the default framework settings; `vercel.json` serves the `public` folder.
-4. Add optional environment variables for inquiry email delivery:
+3. Keep the Framework Preset set to **Other**. `vercel.json` publishes `public/` and `api/inquiries.js` handles inquiry submissions.
+4. Configure these environment variables for inquiry email delivery:
    - `RESEND_API_KEY`
    - `INQUIRY_TO_EMAIL`
    - `INQUIRY_FROM_EMAIL`
@@ -13,7 +13,7 @@
 
 For local development, run `npm start` and open `http://127.0.0.1:3000`. Local inquiries are stored securely in `data/inquiries.ndjson` until email delivery is configured.
 
-A small, fast, security-first website for The Trail LTD (Nairobi, Kenya). One page that explains the idea, shows the three Trail themes, builds trust and takes applications, plus a privacy page.
+A polished, responsive multi-page travel agency website for The Trail LTD (Nairobi, Kenya), with destination and trip discovery, inquiry forms, and a teal visual identity.
 
 No Docker. It needs only Node.js.
 
