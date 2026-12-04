@@ -31,6 +31,11 @@ const crypto = require('crypto');
 const express = require('express');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
+const {
+  createHandler,
+  createMemoryStore,
+  createUpstashStore
+} = require('./lib/trail-presence');
 
 // ---- Configuration ----
 const PORT = Number(process.env.PORT) || 3000;
@@ -66,6 +71,18 @@ app.disable('x-powered-by');
 app.disable('etag');
 if (TRUST_PROXY > 0) app.set('trust proxy', TRUST_PROXY);
 
+const hasPresenceStore = process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN;
+const presenceStore = hasPresenceStore
+  ? createUpstashStore({
+    url: process.env.UPSTASH_REDIS_REST_URL,
+    token: process.env.UPSTASH_REDIS_REST_TOKEN
+  })
+  : (PRODUCTION ? null : createMemoryStore());
+const trailPresenceHandler = createHandler({
+  store: presenceStore,
+  mode: hasPresenceStore ? 'Upstash Redis' : 'local memory'
+});
+
 // ---- Security headers ----
 const cspDirectives = {
   defaultSrc: ["'none'"],
@@ -92,7 +109,7 @@ app.use(helmet({
 
 app.use((req, res, next) => {
   res.setHeader('Permissions-Policy',
-    'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()');
+    'camera=(), microphone=(), geolocation=(self), accelerometer=(self), gyroscope=(self), magnetometer=(self), payment=(), usb=(), interest-cohort=()');
   res.setHeader('X-Robots-Tag', INDEXABLE
     ? 'noai, noimageai'
     : 'noindex, nofollow, noarchive, nosnippet, noai, noimageai');
@@ -163,6 +180,21 @@ const applyLimiter = rateLimit({
   legacyHeaders: false,
   handler: (req, res) => res.status(429).json({ error: 'Too many applications from this connection. Please try again later.' })
 });
+
+const trailPresenceLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Too many location requests. Please wait a moment.' }
+});
+
+app.post(
+  '/api/trail-presence',
+  trailPresenceLimiter,
+  express.json({ limit: '2kb', strict: true }),
+  trailPresenceHandler
+);
 
 // ---- Inquiry form: optional email delivery with local data fallback ----
 app.post('/api/inquiries', applyLimiter, express.json({ limit: '10kb', strict: true }), async (req, res) => {

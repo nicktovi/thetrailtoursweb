@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trail Compass | The Trail</title>
+  <meta name="description" content="Use your device compass and optionally find other Trail users who are sharing nearby.">
+  <meta name="theme-color" content="#071e1c">
+  <link rel="icon" href="/img/the-trail-logo-icon.png" type="image/png">
+  <link rel="stylesheet" href="/styles.css?v=trail-compass">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="The Trail home">
+        <img class="brand-logo" src="/img/the-trail-logo-icon.png" alt="" width="44" height="44">
+        <span class="brand-name">The Trail</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu">☰</button>
+      <nav class="nav" id="nav" aria-label="Main navigation">
+        <a href="/destinations">Destinations</a>
+        <a href="/trips">Trips</a>
+        <a href="/about">About us</a>
+        <a href="/contact">Contact</a>
+        <a class="active" href="/trail-compass" aria-current="page">Trail compass</a>
+        <a class="btn" href="/contact">Plan a journey</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Trail tools</p>
+        <h1>Find your direction.</h1>
+        <p>A simple GPS compass and an optional way to see other Trail users who are actively sharing within 5 km.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container tracker-layout">
+        <section class="tracker-card" aria-labelledby="compass-title">
+          <p class="eyebrow">On-device compass</p>
+          <h2 id="compass-title">GPS compass</h2>
+          <p class="muted">Your location and heading stay on this device unless you separately turn on nearby sharing.</p>
+          <svg class="compass-graphic" viewBox="0 0 240 240" role="img" aria-label="Compass showing north">
+            <circle class="compass-face" cx="120" cy="120" r="112"></circle>
+            <circle class="compass-ring" cx="120" cy="120" r="91"></circle>
+            <text class="compass-label compass-label-n" x="120" y="39">N</text>
+            <text class="compass-label compass-label-e" x="202" y="126">E</text>
+            <text class="compass-label compass-label-s" x="120" y="211">S</text>
+            <text class="compass-label compass-label-w" x="38" y="126">W</text>
+            <g id="compassNeedle" transform="rotate(0 120 120)" aria-hidden="true">
+              <path class="compass-needle-north" d="M120 55 137 122 120 112 103 122Z"></path>
+              <path class="compass-needle-south" d="M103 122 120 112 137 122 120 185Z"></path>
+            </g>
+            <circle class="compass-pivot" cx="120" cy="120" r="6"></circle>
+          </svg>
+          <p class="tracker-reading" id="headingReading">Compass is off</p>
+          <p class="tracker-message" id="compassStatus" role="status" aria-live="polite">Turn on the compass when you are ready to grant location and orientation access.</p>
+          <p class="tracker-detail" id="locationAccuracy"></p>
+          <div class="tracker-actions">
+            <button class="btn" id="startCompass" type="button">Turn on GPS compass</button>
+            <button class="btn btn-outline" id="stopCompass" type="button" hidden>Turn off compass</button>
+          </div>
+          <p class="tracker-footnote">GPS and compass readings can be inaccurate or unavailable indoors. Do not rely on this tool for emergency navigation.</p>
+        </section>
+
+        <section class="tracker-card" aria-labelledby="nearby-title">
+          <p class="eyebrow">Optional location sharing</p>
+          <h2 id="nearby-title">Trail users nearby</h2>
+          <p class="muted">When sharing is on, you can see other active sharers within 5 km. Sharing is off by default.</p>
+          <div class="tracker-privacy">
+            Your exact coordinates are sent to The Trail's temporary location service while sharing is on. Other users see only an approximate distance and compass direction—never your name or exact coordinates. Stop sharing at any time.
+          </div>
+          <label class="tracker-consent" for="shareConsent">
+            <input id="shareConsent" type="checkbox">
+            <span>I understand that any user currently sharing nearby may see my approximate direction and distance.</span>
+          </label>
+          <div class="tracker-actions">
+            <button class="btn" id="startSharing" type="button" disabled>Start sharing my location</button>
+            <button class="btn btn-outline" id="stopSharing" type="button" hidden>Stop sharing</button>
+          </div>
+          <p class="tracker-message" id="shareStatus" role="status" aria-live="polite">Not sharing. Your location is not being sent.</p>
+          <h3 class="nearby-heading">Active sharers within 5 km</h3>
+          <ul class="nearby-list" id="nearbyList" aria-live="polite">
+            <li class="nearby-empty">No locations are shown while sharing is off.</li>
+          </ul>
+        </section>
+      </div>
+      <div class="container tracker-safety">
+        <h2>Share thoughtfully</h2>
+        <p>Nearby users may be people you do not know. Meet only in safe public places, and do not use this feature as a substitute for a guide, a map, or emergency services. Leaving this page or losing connection stops updates, but your last shared location may remain available to nearby active users for up to 90 seconds.</p>
+        <p>Read our <a href="/privacy">privacy policy</a> for details about location data.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>© 2026 The Trail LTD</span>
+      <a href="/">Return to The Trail</a>
+    </div>
+  </footer>
+  <script src="/app.js?v=trail-compass" defer></script>
+  <script src="/trail-compass.js?v=trail-compass" defer></script>
+</body>
+</html>

@@ -4,12 +4,13 @@
 
 1. Push this project to GitHub.
 2. Import the repository in Vercel.
-3. Keep the Framework Preset set to **Other**. `vercel.json` publishes `public/` and `api/inquiries.js` handles inquiry submissions.
+3. Keep the Framework Preset set to **Other**. `vercel.json` publishes `public/`; API functions handle inquiries and optional trail presence.
 4. Configure these environment variables for inquiry email delivery:
    - `RESEND_API_KEY`
    - `INQUIRY_TO_EMAIL`
    - `INQUIRY_FROM_EMAIL`
 5. Add the custom domain in Vercel and update DNS with the records Vercel provides.
+6. To enable live trail presence, create an Upstash Redis database and add `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` as Vercel environment variables. Keep the token server-side; never add it to frontend code or GitHub.
 
 For local development, run `npm start` and open `http://127.0.0.1:3000`. Local inquiries are stored securely in `data/inquiries.ndjson` until email delivery is configured.
 
@@ -99,6 +100,12 @@ DEPLOY.md          Step-by-step: putting it on a server
 Colours and fonts are at the top of `public/styles.css` (the `:root` block). The site uses system fonts on purpose: nothing loads from other companies' servers, which is better for privacy, speed and security.
 
 The sky tint and sun position follow the visitor's device-local clock; they do not use geolocation or astronomical sunrise data. Animations respect the device's reduced-motion preference.
+
+## Trail compass and nearby sharing
+
+The `/trail-compass` page uses the browser's GPS and compass sensors only after the visitor turns them on. GPS and heading stay on-device for compass-only use. Nearby sharing is a separate, unchecked-by-default opt-in: active sharers can see anonymous users within 5 km as approximate distance and 45-degree bearing, never names or exact coordinates. A visitor can stop sharing at any time. If a visitor stops, leaves the page or loses connection, the last location may remain available to nearby active users for up to 90 seconds. The feature does not retain route history.
+
+Live sharing uses Upstash Redis for short-lived geospatial presence. Exact coordinates are sent to this service while sharing is enabled and are removed from active presence when stopped or after up to 90 seconds without updates. Local development uses in-memory presence; those sessions are not available to the public site and disappear when the local server stops. The deployed feature returns an explicit unavailable message until the Upstash environment variables above are configured. GPS and compass access require a secure HTTPS origin (localhost is allowed for development).
 
 ## Updating dependencies
 

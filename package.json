@@ -7,6 +7,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js",
+    "test": "node --test",
     "export": "node scripts/export-applications.js",
     "audit": "npm audit --omit=dev"
   },
