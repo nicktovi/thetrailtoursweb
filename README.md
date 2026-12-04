@@ -46,9 +46,9 @@ Now the whole site, including the form, asks for a username (`trail`) and that p
 
 Search the `public` folder for text in `[square brackets]` and replace it:
 
-- `public/index.html`: footer line "Tourism licence no.: [add once issued]". Show it only when the licence is real, and delete the line until then.
-- `public/privacy.html`: address, email, retention period. Have a Kenyan advocate review it.
-- The logo in `public/img/logo.svg` is a placeholder based on logo option 1. Replace it with your chosen logo (keep the same file name, or edit the `<img>` tags).
+- `public/privacy.html`: replace `[address]` and have a Kenyan advocate review the policy.
+- Official logo files supplied by The Trail are in `public/img/the-trail-logo-horizontal.png` and `public/img/the-trail-logo-icon.png`.
+- The website contact details are maintained in `public/contact.html` and the page footers.
 
 ## Seeing the applications people send
 
