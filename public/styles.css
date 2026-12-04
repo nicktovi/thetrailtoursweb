@@ -55,9 +55,9 @@ h3 { font-size: 1.35rem; }
 
 .site-header { height: 82px; background: rgba(7,30,28,.96); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50; backdrop-filter: blur(12px); }
 .header-inner { height: 82px; display: flex; align-items: center; justify-content: space-between; }
-.brand { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 3px 8px; border-radius: 12px; background: #f4f0e5; line-height: 1; text-decoration: none; }
-.brand-logo { display: block; width: 42px; height: 42px; object-fit: contain; }
-.brand-name { color: #1f4d3a; font-family: var(--serif); font-size: .64rem; font-weight: 700; line-height: 1; letter-spacing: .02em; }
+.brand { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 3px 8px; border-radius: 12px; background: transparent; line-height: 1; text-decoration: none; }
+.brand-logo { display: block; width: 42px; height: 42px; object-fit: contain; filter: brightness(2); }
+.brand-name { color: #e3eee8; font-family: var(--serif); font-size: .64rem; font-weight: 700; line-height: 1; letter-spacing: .02em; }
 .nav { display: flex; align-items: center; gap: 28px; }
 .nav a { color: var(--ink); font-weight: 700; text-decoration: none; }
 .nav a:hover,.nav a.active { color: var(--teal); }
