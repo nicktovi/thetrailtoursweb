@@ -13,7 +13,7 @@
 
 For local development, run `npm start` and open `http://127.0.0.1:3000`. Local inquiries are stored securely in `data/inquiries.ndjson` until email delivery is configured.
 
-A polished, responsive multi-page travel agency website for The Trail LTD (Nairobi, Kenya), with destination and trip discovery, inquiry forms, and a teal visual identity.
+A polished, responsive multi-page travel agency website for The Trail LTD (Nairobi, Kenya), with destination and trip discovery, inquiry forms, a teal visual identity, and time-aware animated landscape effects.
 
 No Docker. It needs only Node.js.
 
@@ -97,6 +97,8 @@ DEPLOY.md          Step-by-step: putting it on a server
 ## Changing the look
 
 Colours and fonts are at the top of `public/styles.css` (the `:root` block). The site uses system fonts on purpose: nothing loads from other companies' servers, which is better for privacy, speed and security.
+
+The sky tint and sun position follow the visitor's device-local clock; they do not use geolocation or astronomical sunrise data. Animations respect the device's reduced-motion preference.
 
 ## Updating dependencies
 

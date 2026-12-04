@@ -88,6 +88,29 @@
     });
   });
 
+  const updateLocalSky = () => {
+    const hour = new Date().getHours();
+    let phase = 'night';
+    if (hour >= 5 && hour < 7) phase = 'dawn';
+    else if (hour >= 7 && hour < 11) phase = 'morning';
+    else if (hour >= 11 && hour < 15) phase = 'day';
+    else if (hour >= 15 && hour < 17) phase = 'afternoon';
+    else if (hour >= 17 && hour < 20) phase = 'sunset';
+    else if (hour >= 20 && hour < 22) phase = 'twilight';
+    document.body.dataset.localHour = String(hour).padStart(2, '0');
+    document.body.dataset.skyPhase = phase;
+  };
+  updateLocalSky();
+  window.setInterval(updateLocalSky, 60_000);
+
+  document.querySelectorAll('.hero, .page-hero').forEach(scene => {
+    const atmosphere = document.createElement('div');
+    atmosphere.className = 'sky-atmosphere';
+    atmosphere.setAttribute('aria-hidden', 'true');
+    atmosphere.innerHTML = '<span class="sky-sun"></span><span class="sky-moon"></span><span class="sky-cloud sky-cloud-one"></span><span class="sky-cloud sky-cloud-two"></span><span class="sky-cloud sky-cloud-three"></span><span class="sky-horizon sky-horizon-back"></span><span class="sky-horizon sky-horizon-front"></span><span class="sky-tree sky-tree-one"></span><span class="sky-tree sky-tree-two"></span>';
+    scene.prepend(atmosphere);
+  });
+
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const sceneTargets = document.querySelectorAll('main > section, main.error-page, main.narrow');
   if (!reduceMotion && 'IntersectionObserver' in window && sceneTargets.length) {
