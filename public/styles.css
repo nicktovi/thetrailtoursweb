@@ -55,8 +55,9 @@ h3 { font-size: 1.35rem; }
 
 .site-header { height: 82px; background: rgba(7,30,28,.96); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50; backdrop-filter: blur(12px); }
 .header-inner { height: 82px; display: flex; align-items: center; justify-content: space-between; }
-.brand { display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 12px; background: #f4f0e5; line-height: 0; text-decoration: none; }
-.brand-logo { display: block; width: 190px; height: auto; }
+.brand { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 3px 8px; border-radius: 12px; background: #f4f0e5; line-height: 1; text-decoration: none; }
+.brand-logo { display: block; width: 42px; height: 42px; object-fit: contain; }
+.brand-name { color: #1f4d3a; font-family: var(--serif); font-size: .64rem; font-weight: 700; line-height: 1; letter-spacing: .02em; }
 .nav { display: flex; align-items: center; gap: 28px; }
 .nav a { color: var(--ink); font-weight: 700; text-decoration: none; }
 .nav a:hover,.nav a.active { color: var(--teal); }
@@ -244,7 +245,6 @@ input:focus,select:focus,textarea:focus { border-color:var(--teal);box-shadow:0 
   .footer-grid { grid-template-columns:repeat(2,1fr); }
   .sky-tree-one { left:48%; }
   .nav-toggle { display:grid;place-items:center; }
-  .brand-logo { width: 160px; }
   .nav { display:none;position:fixed;top:82px;left:0;right:0;bottom:0;background:var(--cream);padding:34px 20px;flex-direction:column;align-items:flex-start;gap:24px;font-size:1.18rem; }
   .nav.open { display:flex; }
   .nav .btn { margin-top:8px; }
