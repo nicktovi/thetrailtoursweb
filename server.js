@@ -216,7 +216,11 @@ app.use(express.static(PUBLIC_DIR, {
   extensions: ['html'],
   redirect: false,
   setHeaders(res, filePath) {
-    if (!/\.html?$/.test(filePath)) res.setHeader('Cache-Control', 'public, max-age=3600');
+    if (/\.(?:css|js)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'no-cache');
+    } else if (!/\.html?$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+    }
   }
 }));
 

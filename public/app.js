@@ -87,4 +87,34 @@
       }
     });
   });
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sceneTargets = document.querySelectorAll('main > section, main.error-page, main.narrow');
+  if (!reduceMotion && 'IntersectionObserver' in window && sceneTargets.length) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+
+    const sunsetObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        entry.target.classList.toggle('sunset-active', entry.isIntersecting);
+      });
+    }, { threshold: 0, rootMargin: '-120px 0px -120px 0px' });
+
+    sceneTargets.forEach(scene => {
+      scene.classList.add('scroll-reveal', 'sunset-scene');
+      revealObserver.observe(scene);
+      sunsetObserver.observe(scene);
+
+      scene.querySelectorAll('.card, .process article, .stat, .testimonial').forEach(item => {
+        item.classList.add('scroll-reveal-item');
+        revealObserver.observe(item);
+      });
+    });
+  }
 })();
